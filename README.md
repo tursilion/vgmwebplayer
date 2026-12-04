@@ -30,10 +30,15 @@ Text lines are shown as-is; NUL and non-printable bytes display as spaces.
 
 When the song ends, or space is pressed, the player chains to the next
 program with the scratchpad EA5 loader (`common/ea5ld.a99`, from the
-Phoenix Wright port). The filename is fixed:
-`PI.HTTP://harmlesslion.com/musicbox/RND1` (RND2, RND3... for the rest of
+Phoenix Wright port). The filename built in is
+`PI.https://harmlesslion.com/musicbox/RND1` (RND2, RND3... for the rest of
 the chain), so the server decides what plays next. If the first file can't
 be loaded, the player restarts and plays its song again.
+
+The launcher (`launcher/`, MUSICBOX1) runs `detect_f18a()` and asks for FND1
+instead when an F18A is present. The server patches the name that was asked
+for into each visualizer it sends, so the first letter (the video hardware)
+stays the same for the whole run. See `$HARDWARE` in `server/index.php`.
 
 Space only counts after it has been seen released, so a key held over from
 the previous player is ignored. FCTN-= (QUIT) resets the console. Both are
