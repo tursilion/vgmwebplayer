@@ -1,0 +1,13 @@
+
+** Warning: File has alignment of 0x200 bytes. Your load address
+** of 0x2100 may cause padding at the start of the output file.
+
+Initialized data will be in separate LOAD module at 0x337E
+Copying program block 0 into low bank at 0x2100 - 0x3384
+Found _init_data at 0x214E:
+  Addr: 0x337E
+  Size: 0x0000
+  Src : 0x337E
+  Bss : 0x3384
+  Size: 0x002E
+Writing FFT1: 0x2100, size 0x1284

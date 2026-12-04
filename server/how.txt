@@ -1,0 +1,37 @@
+Files (in server/, laid out like /home/tursilion/www/musicbox/)
+
+.htaccess
+# VGM web player music box
+# Send <name><digit> requests (RND1, RNE3, AB_PSG2...) to index.php
+Options -Indexes
+RewriteEngine On
+RewriteBase /musicbox/
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^([A-Za-z0-9_-]+)$ index.php?f=$1 [L]
+
+state/.htaccess
+# song choices per client - not for download
+Require all denied
+
+index.php, how requests are handled:
+- Request names: a name of 1–40 characters (letters, digits, _, -) followed by one digit 1–5. Anything else returns
+NO.
+- RND and RNE: handled as planned. The state key is IP|RND or IP|RNE, with a 5-minute expiry and a file lock.
+- Named songs: any other name is looked up among songs/*.sbf, ignoring case.
+- <NAME>1 serves a random visualizer.
+- <NAME>2 serves the text and records the song under IP|RND, as you asked.
+- <NAME>3 and up serve chunks of the named song directly. Every request carries the name, so these don't need the
+  state.
+
+When deploying
+
+- Folders: create viz/ (copy in the dist/*1 files) and songs/ (.sbf plus optional .txt).
+- State permissions: state/ must be writable by the user Apache runs PHP as, since PHP creates state.json there. If it
+can't, the index-2 and chunk requests return NO.
+- File extensions: songs must end in lowercase .sbf, and text files in lowercase .txt. The name match ignores case,
+but the file search on Linux does not.
+- If you get a 500 error: some hosts don't allow Options in .htaccess. Delete that line if so. The rewrite also needs
+mod_rewrite and AllowOverride FileInfo for the folder.
+- Quick check from a browser: /musicbox/RND7 and /musicbox/RND1x should both show NO, and /musicbox/RND1 should
+download a ~4–8K file.

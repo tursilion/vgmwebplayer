@@ -1,0 +1,8 @@
+# VGM web player music box
+# Send <name><digit> requests (RND1, RNE3, AB_PSG2...) to index.php
+Options -Indexes
+RewriteEngine On
+RewriteBase /musicbox/
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^([A-Za-z0-9_-]+)$ index.php?f=$1 [L]
