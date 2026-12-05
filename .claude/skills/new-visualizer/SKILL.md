@@ -68,8 +68,8 @@ it shows no text.
 from >4000. There's no other RAM (>A000 up is the song and text).
 - Big init-only data (graphics copied to VRAM once): mark it `INITONLY`. It
   loads above the program and the stack overwrites it after startup. Startup
-  stack use must fit above it in `__init_stack` (0x50 in `common/vgmweb.ld`,
-  chuck measured 60 bytes). `check.sh` reports both numbers.
+  stack use must fit above it in `__init_stack` (0x48 in `common/vgmweb.ld`,
+  chuck measured 60 bytes and has only 72 free). `check.sh` reports both numbers.
 - Still too big: LZ-pack it at build time with `tools/lzpack.py` and unpack it
   into VRAM with an `unlz()` like chuck's. Back references are read from VRAM,
   so no CPU buffer is needed.

@@ -2,12 +2,12 @@
 ** Warning: File has alignment of 0x200 bytes. Your load address
 ** of 0x2100 may cause padding at the start of the output file.
 
-Initialized data will be in separate LOAD module at 0x36C8
-Copying program block 0 into low bank at 0x2100 - 0x36D4
+Initialized data will be in separate LOAD module at 0x36B8
+Copying program block 0 into low bank at 0x2100 - 0x36C4
 Found _init_data at 0x214E:
-  Addr: 0x36C8
+  Addr: 0x36B8
   Size: 0x0000
-  Src : 0x36C8
-  Bss : 0x36D4
+  Src : 0x36B8
+  Bss : 0x36C4
   Size: 0x0012
-Writing PIANO1: 0x2100, size 0x15D4
+Writing PIANO1: 0x2100, size 0x15C4

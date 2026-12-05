@@ -13,8 +13,8 @@ ENTRY(_start)
 
 /* minimum stack we insist on keeping free above the program */
 __stack_reserve = 0x200;
-/* stack needed during init, above any INITONLY data (chuck measured 60 bytes in the simulator) */
-__init_stack = 0x50;
+/* stack needed during init, above any INITONLY data (chuck measured 60 bytes in the simulator, and has 72 above its INITONLY data) */
+__init_stack = 0x48;
 
 MEMORY
 {
