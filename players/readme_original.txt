@@ -1,3 +1,7 @@
+This doc is out of date. All vizzes run in lower 8k and let the music fill the upper 24k, except the last 128 bytes which is reserved for the credits text.
+
+---
+
 -note that all vizzes need to be updated for the new player (and in some cases just to work again)
 
 -Each visualizer is its own player application, running in 24k high mem (and using 8k low).
@@ -32,7 +36,7 @@ Player IDs (not sure what meaning I intended..)
 5EA5	-	Animusic Balls
 5FA6	-	Voiceprint			(not done)
 60A7	-	Scope (or Scopex4)	(not done)
-61A8	- 	FFT					(not done)
+61A8	- 	FFT					
 62A9	-	DDR					(not done)
 63AA	-	Rock Band			(not done)
 64AB	-	Scrolling music notes (not done)

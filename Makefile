@@ -1,7 +1,7 @@
 # VGM web player - builds the music library and every visualizer.
 # EA#5 program files land in dist/ (TIFILES format, e.g. dist/PIANO1).
 
-PLAYERS = balls piano chuck blinken fft
+PLAYERS = balls piano chuck blinken fft f18aballs
 
 .PHONY: all lib clean test launcher $(PLAYERS)
 
