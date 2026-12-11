@@ -11,7 +11,7 @@
 #include "vgmweb.h"
 
 // this has to match what the F18A is doing for the ending to look right
-#define DELAYTIME 30
+#define DELAYTIME 75
 int delaypos;
 int finalcount;
 unsigned char status;

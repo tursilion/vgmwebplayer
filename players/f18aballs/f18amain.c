@@ -80,7 +80,11 @@ unsigned char set_graphics_raw(unsigned char sprite_mode) {
 #define SPRITE_OFF 193
 
 // this has to match what the CPU is doing for the ending to look right
-#define DELAYTIME 30
+#define DELAYTIME 75
+
+// ball arc gravity in 1/64 pixel per frame per frame - must be even. Higher
+// is a higher arc, with the same flight time
+#define ARC_GRAVITY 10
 
 // VDP memory map
 //  0000-03ff   Screen Image Table
@@ -93,7 +97,7 @@ unsigned char set_graphics_raw(unsigned char sprite_mode) {
 //  4000-47ff   GPU stack
 
 // MUST be power of 2
-#define MAX_SPRITES 32
+#define MAX_SPRITES 256
 struct SPRITE {
 	// hardware struct - order matters
 	unsigned char y,x;
@@ -127,9 +131,6 @@ struct SPRPATH {
 // we also work with the real color table
 #define colortab ((volatile unsigned char*)0x380)
 
-// ring buffer for delaying audio - multiple of 15 steps
-// sadly, yes, 15 and not 16, which we could mask
-#define DELAYTIME 30
 unsigned char nOldVol[4];
 unsigned int nOldVoice[4];
 
@@ -147,6 +148,7 @@ int main() {
 		vdpmemset(gImage, 0, 768);				// clear screen to char 0
 		vdpchar(gSprite, 0xd0);					// all sprites disabled
 		VDP_SET_REGISTER(VDP_REG_COL, COLOR_MAGENTA);	// background color
+		VDP_SET_REGISTER(F18A_REG_MAXSPR, 32);          // allow all 32 sprites per line
 
         // preload the buffer with mutes
         for (int idx=0; idx<4; ++idx) {
@@ -214,7 +216,7 @@ int main() {
 	}
 
 	for (;;) {
-		VDP_WAIT_VBLANK_CRU;		// waits for scanline 192
+//		VDP_WAIT_VBLANK_CRU;		// waits for scanline 192 (we probably don't need to wait anymore thanks to the scanline code at the bottom)
 
 		// implement frame
 		for (int idx=0; idx<4; idx++) {
@@ -278,9 +280,10 @@ int main() {
 								d += sy-ty;
 							}
 							// now we have a+b=d, not quite a^2+b^2=c^2, but close enough
-							// based on math, a divider of 8 should give a max count of 15. Yay!
-							d >>= 2;	// 3 for DELAYTIME=15
+							// d is the flight time in frames: one frame per pixel of
+							// distance (was d>>2 for DELAYTIME=30, d>>3 for 15)
 							if (d > DELAYTIME) d=DELAYTIME;
+							if (d == 0) d=1;	// target under the source - avoid divide by zero
 							pp->delay = DELAYTIME-d;
 							if (pp->delay == 0) {
 								ps->y=SPRITE_OFF+1;	// prepare to show on first frame
@@ -297,8 +300,11 @@ int main() {
 							} else {
 								pp->ystep = -(((sy-ty)<<4) / d);
 							}
-							//pp->zstep = -start_zstep;	// (z is integer)
-							pp->zstep = -(d/2);	// half time up, half time down
+							// z (height) is in 1/64 pixels, gravity is ARC_GRAVITY/64
+							// pixel per frame. Half time up, half time down, so it lands
+							// after d frames whatever the gravity. The peak is
+							// ARC_GRAVITY*d*d/512 pixels: 110 at d=75 with 10
+							pp->zstep = -(ARC_GRAVITY/2)*d;
 							pp->x = (sx<<4);
 							pp->y = (sy<<4);
 							pp->z = 0;
@@ -368,7 +374,7 @@ int main() {
 
 				if (!skip) {
 					path->z += path->zstep;
-					++path->zstep;
+					path->zstep += ARC_GRAVITY;
 
 					// end when it hits bottom of arc
 					if (path->z >= 0) {
@@ -381,7 +387,7 @@ int main() {
 					// no need to check, since we use the arc to end it
 				}
 
-				spr->y=(path->y>>4)+(path->z);
+				spr->y=(path->y>>4)+(path->z>>6);	// z is in 1/64 pixels
 				spr->x=(path->x>>4);
 			}
 		}
