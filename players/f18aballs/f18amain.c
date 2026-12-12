@@ -80,11 +80,11 @@ unsigned char set_graphics_raw(unsigned char sprite_mode) {
 #define SPRITE_OFF 193
 
 // this has to match what the CPU is doing for the ending to look right
-#define DELAYTIME 75
+#define DELAYTIME 90
 
-// ball arc gravity in 1/64 pixel per frame per frame - must be even. Higher
-// is a higher arc, with the same flight time
-#define ARC_GRAVITY 10
+// ball arc gravity in 1/64 pixel per frame per frame. Higher is a higher
+// arc, with the same flight time (it lands after d+1 frames either way)
+#define ARC_GRAVITY 7
 
 // VDP memory map
 //  0000-03ff   Screen Image Table
@@ -147,7 +147,7 @@ int main() {
 		vdpmemset(gPattern, 0, 8);				// char 0 is blank
 		vdpmemset(gImage, 0, 768);				// clear screen to char 0
 		vdpchar(gSprite, 0xd0);					// all sprites disabled
-		VDP_SET_REGISTER(VDP_REG_COL, COLOR_MAGENTA);	// background color
+		VDP_SET_REGISTER(VDP_REG_COL, COLOR_CYAN);	// background color
 		VDP_SET_REGISTER(F18A_REG_MAXSPR, 32);          // allow all 32 sprites per line
 
         // preload the buffer with mutes
@@ -303,8 +303,8 @@ int main() {
 							// z (height) is in 1/64 pixels, gravity is ARC_GRAVITY/64
 							// pixel per frame. Half time up, half time down, so it lands
 							// after d frames whatever the gravity. The peak is
-							// ARC_GRAVITY*d*d/512 pixels: 110 at d=75 with 10
-							pp->zstep = -(ARC_GRAVITY/2)*d;
+							// ARC_GRAVITY*d*d/512 pixels: 113 at d=90 with 7
+							pp->zstep = -((ARC_GRAVITY*d)/2);
 							pp->x = (sx<<4);
 							pp->y = (sy<<4);
 							pp->z = 0;

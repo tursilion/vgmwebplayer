@@ -11,7 +11,7 @@
 #include "vgmweb.h"
 
 // this has to match what the F18A is doing for the ending to look right
-#define DELAYTIME 75
+#define DELAYTIME 90
 int delaypos;
 int finalcount;
 unsigned char status;
@@ -70,6 +70,19 @@ int main() {
 
 	for (;;) {
 		WAIT_VBLANK(status);		// waits for int and clears it
+
+		// Copy last frame's notes to the GPU first, so all of our VDP access
+		// is done right after vblank starts (line 192). Later in the frame it
+		// can collide with the GPU switching register 5 (lines 255-183),
+		// which seemed to corrupt the VDP registers on hardware. Both note
+		// streams are a frame late, so they stay in step.
+        vdpmemcpy(GPUNote, (const unsigned char*)muteSongNote, 8);
+        vdpmemcpy(GPUVol, (const unsigned char*)muteSongVol, 4);
+        if (delaypos == 0) {
+            vdpmemcpy(GPUHitNote, (const unsigned char*)realSongNote, 8);
+            vdpmemcpy(GPUHitVol, (const unsigned char*)realSongVol, 4);
+        }
+
 		if (check_keys()) {
             vdpchar(GPUShutdown, 0xff);
             // should be very fast, but we'll give it just a moment
@@ -79,11 +92,9 @@ int main() {
             next_song();
         }
 
-		// call the player so we can copy over the notes
+		// call the player - the notes are copied over next frame
 		CALL_PLAYER_MUTE;
-        vdpmemcpy(GPUNote, (const unsigned char*)muteSongNote, 8);
-        vdpmemcpy(GPUVol, (const unsigned char*)muteSongVol, 4);
-        
+
 		if (!(muteSongActive&SONGACTIVEACTIVE)) {
             // chain to the next song once the delayed audio has played out
             if (++finalcount >= DELAYTIME+60) {
@@ -105,8 +116,6 @@ int main() {
             }
         } else {
             CALL_PLAYER_REAL;
-            vdpmemcpy(GPUHitNote, (const unsigned char*)realSongNote, 8);
-            vdpmemcpy(GPUHitVol, (const unsigned char*)realSongVol, 4);
         }
 	}
 }
