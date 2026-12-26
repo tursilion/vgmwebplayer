@@ -37,6 +37,11 @@ unsigned int vblank_pending(void);
 // Uses gImage, so works in graphics or bitmap-text layouts.
 void show_text_line(unsigned int line, unsigned int row);
 
+// balls and f18aballs only (balltext.asm): show text lines 0-1 on rows 22-23
+// using only the characters the graphics leave free. Startup-only code:
+// call it during init, after set_graphics_raw and clearing the screen.
+void show_ball_text(void);
+
 // Scan keyboard column 0 (=, space, enter, fctn, shift, ctrl) through the
 // CRU - about 100 cycles, versus ~10k for kscanfast(). QUIT (FCTN-=)
 // resets the console. Returns true when space is pressed, once space has

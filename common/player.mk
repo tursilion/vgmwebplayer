@@ -41,6 +41,10 @@ $(BUILD)/vdpfast.o: $(ROOT)/common/vdpfast.asm | $(BUILD)
 $(BUILD)/vgmweb.o: $(ROOT)/common/vgmweb.c $(ROOT)/common/vgmweb.h | $(BUILD)
 	cd $(BUILD) && $(CC) $< $(CFLAGS) $(INCPATH) -o $@
 
+# optional: text for the balls players (add balltext.o to OBJECTS)
+$(BUILD)/balltext.o: $(ROOT)/common/balltext.asm | $(BUILD)
+	$(GAS) $< -o $@
+
 $(BUILD)/%.o: %.c $(wildcard *.h) $(ROOT)/common/vgmweb.h | $(BUILD)
 	cd $(BUILD) && $(CC) $(CURDIR)/$< $(CFLAGS) $(INCPATH) -o $@
 
