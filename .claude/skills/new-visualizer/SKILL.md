@@ -61,8 +61,9 @@ settle for about 60 frames, then call `next_song()`. It doesn't return.
 `gImage`. It needs a font in chars 32-127 for that row: `charsetlc()` in
 graphics mode, or in bitmap mode the bottom third (see fft: `TrueLowerCase` at
 `gPattern+0x1300`, `gplvdp(0x0018, gPattern+0x1100-1, 64)`, colors at
-`gColor+0x1000`). If the visualizer needs every character (balls, blinken),
-it shows no text.
+`gColor+0x1000`). If the visualizer needs nearly every character, define
+just the ones the text uses in the free codes (balls, `common/balltext.asm`).
+blinken shows no text.
 
 **Memory:** everything is in >2100->3FFF: code, data, bss, then the stack down
 from >4000. There's no other RAM (>A000 up is the song and text).

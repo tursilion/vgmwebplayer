@@ -1,6 +1,6 @@
 # Animusic-style bouncing balls visualizer
 NAME    = BALLS
-OBJECTS = main.o
+OBJECTS = main.o balltext.o
 # -O2: the busiest frames are right at the 60Hz budget with -Os
 OPT     = -O2
 

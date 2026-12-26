@@ -145,7 +145,8 @@ int main() {
 		int x = set_graphics_raw(VDP_SPR_8x8);	// set graphics mode with 8x8 sprites
 		vdpmemset(gColor, 0x10, 32);			// all colors to black on transparent
 		vdpmemset(gPattern, 0, 8);				// char 0 is blank
-		vdpmemset(gImage, 0, 768);				// clear screen to char 0
+		vdpmemset(gImage, 0, 22*32);			// clear screen to char 0, except the
+												// CPU already put text on rows 22-23
 		vdpchar(gSprite, 0xd0);					// all sprites disabled
 		VDP_SET_REGISTER(VDP_REG_COL, COLOR_CYAN);	// background color
 		VDP_SET_REGISTER(F18A_REG_MAXSPR, 32);          // allow all 32 sprites per line
@@ -160,11 +161,11 @@ int main() {
 		// are one target (to make lighting them easy)
 		// Each graphic is 6 chars, so we will skip the first 2
 		// for now (to let char 0 be blank)
-		// that leaves the last 16 chars (only) for text!
-		// We could do some tricks to get a full character set
-		// instead or use bitmap mode, but whatever. ;)
-		// (we could just use the spare characters and
-		// live with the occasional color flash...)
+		// that leaves the last 16 chars plus 2 per target for text.
+		// The CPU has already defined the characters its text needs in
+		// those (show_ball_text() in balltext.asm), from the top down,
+		// so don't touch them here. We live with the occasional color
+		// flash...
 		for (int idx = 2; idx < 178; idx += 8) {
 			vdpmemcpy(gPattern+(idx*8), tonehit, 6*8);
 		}

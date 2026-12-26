@@ -1,4 +1,4 @@
-20261204
+20261225
 
 # VGM web player
 
@@ -22,7 +22,8 @@ Text lines are shown as-is; NUL and non-printable bytes display as spaces.
 
 | Player | Files | Text lines shown | Notes |
 |---|---|---|---|
-| balls | `BALLS1` | none (all characters used) | Animusic-style. Audio is delayed 30 frames so balls land on the beat |
+| balls | `BALLS1` | 0-1, rows 22/23 (see below) | Animusic-style. Audio is delayed 30 frames so balls land on the beat |
+| f18aballs | `F18_BALLS1` | 0-1, rows 22/23 (see below) | balls with the graphics on the F18A GPU: 256 balls, 90 frame delay |
 | piano | `PIANO1` | 0-3, rows 17/19/21/22 | |
 | chuck | `CHUCK1` | 0-3, rows 17/19/20/22 | Bitmap mode. Graphics are LZ packed and INITONLY (see below) |
 | blinken | `BLINKEN1` | none (ball chars overlap the font) | C port of the 680Rock-based asm |
@@ -80,8 +81,13 @@ Toolchain paths are in `common/tools.mk` (override from the environment).
 - The libtivgm2 work area (`songDatVars`) is placed after bss. StartSong
   initializes it.
 - The chain loader and libti99 `dsrlnkraw` add about 870 bytes to every
-  player. Space is tight in balls (688 bytes of stack) and chuck (load ends
+  player. Space is tight in balls (568 bytes of stack, load ends
+  >3FB4 against the >3FB8 limit) and chuck (load ends
   >3F54 against the >3F80 limit).
+- The balls graphics leave 74 characters free: 240-255, and the first two of
+  each color set below that. `show_ball_text()` (`common/balltext.asm`,
+  INITONLY) defines only the characters the text needs there, from 255 down.
+  Characters below 240 flash with the target that owns their color set.
 - Chuck unpacks its graphics in VRAM (scratch at >2CA0), so back
   references need no CPU buffer. To pack other init-time data, see
   `tools/lzpack.py`.

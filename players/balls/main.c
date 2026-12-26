@@ -97,11 +97,10 @@ int main() {
 		// are one target (to make lighting them easy)
 		// Each graphic is 6 chars, so we will skip the first 2
 		// for now (to let char 0 be blank)
-		// that leaves the last 16 chars (only) for text!
-		// We could do some tricks to get a full character set
-		// instead or use bitmap mode, but whatever. ;)
-		// (we could just use the spare characters and
-		// live with the occasional color flash...)
+		// that leaves the last 16 chars plus 2 per target for text.
+		// show_ball_text() (balltext.asm) defines just the characters
+		// the text needs in those, from the top down, and we
+		// live with the occasional color flash...
 		for (int idx = 2; idx < 178; idx += 8) {
 			vdpmemcpy(gPattern+(idx*8), tonehit, 6*8);
 		}
@@ -142,6 +141,9 @@ int main() {
 			vdpscreenchar(VDP_SCREEN_POS(r,c+1), ch+4);
 			vdpscreenchar(VDP_SCREEN_POS(r+1,c+1), ch+5);
 		}
+
+		// text on the bottom two rows
+		show_ball_text();
 
 		VDP_SET_REGISTER(VDP_REG_MODE1, x);		// enable the display
 		VDP_REG1_KSCAN_MIRROR = x;				// must have a copy of VDP Reg 1 if you ever use KSCAN

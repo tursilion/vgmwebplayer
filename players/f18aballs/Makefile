@@ -5,7 +5,7 @@
 NAME    = F18_BALLS
 # the music players are custom copies in this folder (customplayers.h), so
 # libtivgm2 is not linked
-OBJECTS = main.o gpuimage.o CPlayerCommonHandEdit.o \
+OBJECTS = main.o balltext.o gpuimage.o CPlayerCommonHandEdit.o \
           realPlayerTIHandEdit.o realPlayerTIHandlers.o \
           mutePlayerTIHandEdit.o mutePlayerTIHandlers.o
 # -O2: the busiest frames are right at the 60Hz budget with -Os

@@ -51,7 +51,7 @@ void ballz(unsigned int pos, unsigned int chr) {
 	unsigned int row = pos & 0x3e0;
 	unsigned int icol = 31 - col;
 	unsigned int irow = 0x2e0 - row;
-	if (row == 0) row=32;
+	if (row == 0) return;
 
 	vdpchar(gImage + row + col, chr);
 	vdpchar(gImage + row + icol, chr);

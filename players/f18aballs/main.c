@@ -51,6 +51,11 @@ int main() {
         
         int x = set_graphics_raw(VDP_SPR_8x8);  // just to get the value for kscan
 		VDP_REG1_KSCAN_MIRROR = x;				// must have a copy of VDP Reg 1 if you ever use KSCAN
+
+        // text on the bottom two rows, before the GPU starts so we don't
+        // share the VDP. The GPU leaves those rows and characters alone.
+        vdpmemset(gImage+(22*32), 0, 64);
+        show_ball_text();
     }
     
     // now init the gpu
