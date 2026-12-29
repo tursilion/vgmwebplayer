@@ -3,9 +3,9 @@
 
 PLAYERS = balls piano chuck blinken fft f18aballs
 
-.PHONY: all lib clean test launcher $(PLAYERS)
+.PHONY: all lib clean test launcher cart $(PLAYERS)
 
-all: $(PLAYERS) launcher
+all: $(PLAYERS) launcher cart
 
 lib:
 	$(MAKE) -C lib/libtivgm2
@@ -16,6 +16,11 @@ $(PLAYERS): lib
 # MUSICBOX1 starts the chain - built to dist/launcher/
 launcher: lib
 	$(MAKE) -C launcher
+
+# the launcher as an 8K cartridge, menu title JUKEBOX - dist/launcher/JUKEBOX8.bin
+# (after launcher, because they share object files)
+cart: launcher
+	$(MAKE) -C launcher cart
 
 test: all
 	test/runsim.sh

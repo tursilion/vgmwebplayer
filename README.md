@@ -41,6 +41,11 @@ instead when an F18A is present. The server patches the name that was asked
 for into each visualizer it sends, so the first letter (the video hardware)
 stays the same for the whole run. See `$HARDWARE` in `server/index.php`.
 
+`make cart` builds the same launcher as a cartridge, `dist/launcher/JUKEBOX8.bin`
+(8K at >6000, not banked, menu title JUKEBOX). The code runs from ROM and
+only the variables are in low RAM (`launcher/cart.ld`, `launcher/crt0_cart.asm`),
+so it still needs the 32K expansion.
+
 Space only counts after it has been seen released, so a key held over from
 the previous player is ignored. FCTN-= (QUIT) resets the console. Both are
 read from keyboard column 0 with one CRU scan, about 100 cycles. kscanfast()
@@ -53,6 +58,7 @@ The players poll the VDP through the CRU with interrupts off.
 ```
 make            # library + all players -> dist/<NAME>1 (TIFILES)
 make piano      # one player
+make cart       # launcher cartridge -> dist/launcher/JUKEBOX8.bin
 make test       # run each in ti99sim with test/ab_psg.sbf, stopping at EA5LD
 make clean
 ```

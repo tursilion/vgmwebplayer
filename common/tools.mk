@@ -7,5 +7,6 @@ GAS     = $(TMS9900_DIR)/tms9900-as
 LD      = $(TMS9900_DIR)/tms9900-ld
 CC      = $(TMS9900_DIR)/tms9900-gcc
 AR      = $(TMS9900_DIR)/tms9900-ar
+OBJCOPY = $(TMS9900_DIR)/tms9900-objcopy
 # elf2ea5 from the Elf2BankedCart tools - writes TIFILES EA5 images, pre-split to 8k
 ELF2EA5 = $(ELF2EA5_DIR)/elf2ea5
