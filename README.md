@@ -13,6 +13,7 @@ loaded into high RAM, so any compressed song can be paired with any player.
 | `>2000->20FF` | reserved (OS / loader) |
 | `>2100->3FFF` | player: code, data, bss, then the stack growing down from `>4000` |
 | `>8320->839F` | balls only: sprite table (scratchpad, for speed) |
+| `>8320->836F` | tracker only: note capture, scope phase, playhead row (scratchpad, for speed) |
 | `>A000->FF7F` | song (SBF), up to 24448 bytes |
 | `>FF80->FFFF` | text block: 4 lines x 32 characters, fixed width, no terminator |
 
@@ -28,6 +29,7 @@ Text lines are shown as-is; NUL and non-printable bytes display as spaces.
 | chuck | `CHUCK1` | 0-3, rows 17/19/20/22 | Bitmap mode. Graphics are LZ packed and INITONLY (see below) |
 | blinken | `BLINKEN1` | none (ball chars overlap the font) | C port of the 680Rock-based asm |
 | fft | `FFT1` | 0-3, rows 20-23 | Fake FFT: 20 equalizer bars by note frequency, bitmap mode for red/yellow/green thirds |
+| tracker | `TRACKER1` | 0-3, rows 20-23 | Protracker style: scrolling notes and volumes, fake scopes. Audio is delayed 42 frames so notes scroll up to the playhead |
 
 When the song ends, or space is pressed, the player chains to the next
 program with the scratchpad EA5 loader (`common/ea5ld.a99`, from the
@@ -97,6 +99,10 @@ Toolchain paths are in `common/tools.mk` (override from the environment).
 - Chuck unpacks its graphics in VRAM (scratch at >2CA0), so back
   references need no CPU buffer. To pack other init-time data, see
   `tools/lzpack.py`.
+- Tracker draws the next scroll position in a second screen image table
+  (>0400), 3 rows per frame, and flips VDP register 2 to scroll. Its startup
+  code is INITONLY too (`trackinit.c`). `trackdata.h` comes from
+  `gentrackdata.py`.
 - The EA5 length word is the data size without the 6-byte header, as in
   TI's 1981 Editor/Assembler. elf2ea5 keeps this for compatibility.
 - Frame budget: about 50,000 cycles at 60Hz. Check with the simulator:
@@ -113,5 +119,6 @@ Toolchain paths are in `common/tools.mk` (override from the environment).
 | chuck | 5.6K | 37.9K |
 | blinken | n/a | music is polled between fade rows. Max poll gap 17K |
 | fft | 19.2K | 35.7K |
+| tracker | 29.1K | 34.6K |
 
 No frame goes over budget.

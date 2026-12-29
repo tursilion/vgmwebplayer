@@ -35,7 +35,7 @@ Player IDs (not sure what meaning I intended..)
 5DA4	-	Singing Heads 		(not done)
 5EA5	-	Animusic Balls
 5FA6	-	Voiceprint			(not done)
-60A7	-	Scope (or Scopex4)	(not done)
+60A7	-	Scope (or Scopex4)
 61A8	- 	FFT					
 62A9	-	DDR					(not done)
 63AA	-	Rock Band			(not done)
